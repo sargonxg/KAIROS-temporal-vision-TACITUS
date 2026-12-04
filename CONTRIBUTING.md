@@ -5,6 +5,7 @@ KAIROS is TACITUS infrastructure, so contributions should improve trust, evidenc
 ## Development Setup
 
 ```bash
+bash scripts/doctor.sh
 cargo fmt --all --check
 cargo test --release
 cargo build --release

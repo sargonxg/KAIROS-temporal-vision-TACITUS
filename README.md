@@ -91,11 +91,12 @@ Core design choices:
 
 ## Local quick start
 
-Requirements: Rust 1.95.0 or newer. Mock mode does not require an external model key.
+Requirements: Rust **1.95.0** matching `rust-toolchain.toml` (with `clippy` and `rustfmt`). Mock mode does not require an external model key. Run the bootstrap check first:
 
 ```bash
 git clone https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS.git
 cd KAIROS-temporal-vision-TACITUS
+bash scripts/doctor.sh
 cargo test
 KAIROS_LLM=mock cargo run --release --bin kairos-server
 ```
