@@ -6,9 +6,9 @@ authors:
   - given-names: Giulio
     family-names: Catanzariti
     affiliation: TACITUS
-    email: hello@tacitus.me
+    email: giulio@tacitus.me
 repository-code: "https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS"
-url: "https://www.tacitus.me"
+url: "https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS"
 license: Apache-2.0
 abstract: >-
   KAIROS is an experimental Rust-first system for building source-grounded
