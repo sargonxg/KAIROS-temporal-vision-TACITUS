@@ -1,5 +1,7 @@
 # KAIROS
 
+[Engineer tour](docs/TOUR.md)
+
 <!-- tacitus-practical-entry -->
 ## Purpose, code and a playable introduction
 
