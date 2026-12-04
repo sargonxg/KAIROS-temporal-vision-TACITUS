@@ -1,5 +1,7 @@
 # KAIROS
 
+[![CI](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/workflows/check.yml/badge.svg)](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/workflows/check.yml)
+
 [Engineer tour](docs/TOUR.md)
 
 <!-- tacitus-practical-entry -->
