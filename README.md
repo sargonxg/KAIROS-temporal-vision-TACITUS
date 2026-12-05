@@ -1,5 +1,7 @@
 # KAIROS
 
+
+**Verify in ~10 minutes:** [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md)
 [![CI](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/workflows/check.yml/badge.svg)](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/workflows/check.yml)
 
 [Engineer tour](docs/TOUR.md) · [Advantage (<10 min)](docs/ADVANTAGE.md)
