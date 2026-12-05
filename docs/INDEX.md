@@ -7,6 +7,8 @@ Navigation map for KAIROS documentation. Keep small.
 | Doc | Purpose |
 |---|---|
 | [`../README.md`](../README.md) | What KAIROS is, quick start, API |
+| [`TOUR.md`](TOUR.md) | Engineer orientation path |
+| [`ADVANTAGE.md`](ADVANTAGE.md) | Policy-engineer advantage + `<10 min` verify (`scripts/demo_mock.sh`) |
 | [`../ROADMAP.md`](../ROADMAP.md) | Where KAIROS is going (standalone + trinity phases) |
 | [`../SPEC.md`](../SPEC.md) | Output specification |
 | [`../BUILD.md`](../BUILD.md) | Build + deployment playbook |

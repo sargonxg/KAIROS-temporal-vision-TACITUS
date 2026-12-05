@@ -8,3 +8,4 @@ Cargo.lock.bak
 .idea/
 .vscode/
 *.iml
+/artifacts/

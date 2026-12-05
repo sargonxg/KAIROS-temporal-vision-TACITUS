@@ -32,6 +32,14 @@ cargo test --workspace
 
 If `rustup` cannot install the pinned toolchain in your environment, treat that as an environment constraint, not a repository defect. Prefer CI once Actions is intentionally enabled for publish-safe workflows.
 
-## 5. What to inspect next
+## 5. Policy-engineer advantage (<10 minutes)
+
+```sh
+bash scripts/demo_mock.sh
+```
+
+Produces a compact JSON receipt under `artifacts/mock-receipt.json` from the deterministic mock pipeline (no API key). Read [ADVANTAGE.md](ADVANTAGE.md) for what the counts mean and what they do not prove.
+
+## 6. What to inspect next
 
 Use the README architecture/docs index. Do not treat example outputs as production-ready conclusions without review receipts where the project defines them.
