@@ -6,7 +6,7 @@ KAIROS is intended to become a reusable TACITUS backbone component. It should he
 
 The MVP is intentionally one binary and one Cloud Run service:
 
-- `kairos-core`: temporal primitives, extractors, episode detection, reconciliation, Allen-13 relations, embedded Cozo store.
+- `kairos-core`: temporal primitives, extractors, episode detection, reconciliation, Allen-13 relations, caller-owned typed in-memory episode store (no persistent database).
 - `kairos-server`: Axum API and embedded web UI.
 - `web/`: TACITUS-flavored timeline interface.
 - `deploy.sh`: one-command Cloud Run deployment once `PROJECT_ID` and `GEMINI_API_KEY` are set, or deterministic mock deployment with `KAIROS_LLM=mock`.
@@ -47,3 +47,7 @@ Backbone constraints:
 - LLMs propose events, ACO primitives, and episode boundaries, but outputs stay typed and reviewable.
 - Future learning must come from persisted sessions and human boundary corrections, not hidden state.
 - TACITUS products should be able to reuse `kairos-core` without running the demo UI.
+
+## Episode storage boundary
+
+The episode store is a caller-owned, thread-safe in-memory repository keyed by ID; insertion replaces the existing ID, retrieval and ordered listing return owned snapshots. The analysis pipeline returns its episodes and graph directly rather than creating a throwaway database on each call. The graph export, Allen relations, source links and analysis schema remain separate and unchanged. There is no persisted session database or Datalog query API. This removes a legacy database dependency used solely for discarded writes; durable storage and graph-database adapters remain explicit future integrations.

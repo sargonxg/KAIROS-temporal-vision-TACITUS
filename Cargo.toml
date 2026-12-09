@@ -16,7 +16,6 @@ async-trait = "0.1"
 axum = { version = "0.7", features = ["macros"] }
 base64 = "0.22"
 chrono = { version = "0.4", features = ["serde"] }
-cozo = { version = "0.7", default-features = false, features = ["compact"] }
 mime_guess = "2"
 regex = "1"
 rayon = "=1.10.0"
