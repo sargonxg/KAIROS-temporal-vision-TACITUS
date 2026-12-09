@@ -1,0 +1,28 @@
+name: Resolve additional KAIROS security patches
+on:
+  push:
+    branches: [audit/dec09-kairos-security]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.95.0'
+      - name: Resolve compatible updates
+        run: |
+          cargo update -p rustls-webpki@0.103.13 --precise 0.103.16
+          cargo update -p webpki-roots@1.0.7 --precise 1.0.10
+          cargo update -p anyhow --precise 1.0.103
+          cargo update -p rustix --precise 1.1.6
+          echo LOCK_PATCH_BEGIN
+          git diff --no-color -- Cargo.lock
+          echo LOCK_PATCH_END
+          cargo tree -i webpki-roots@0.25.4
+          cargo tree -i memmap2@0.5.10
