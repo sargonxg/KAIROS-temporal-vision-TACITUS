@@ -95,7 +95,9 @@ mod tests {
         let store = KairosStore::memory().expect("store");
         let other = KairosStore::memory().expect("other store");
         store.insert_episode(&episode("b", "old")).expect("insert");
-        store.insert_episode(&episode("a", "first")).expect("insert");
+        store
+            .insert_episode(&episode("a", "first"))
+            .expect("insert");
         store.insert_episode(&episode("b", "new")).expect("replace");
         let mut snapshot = store.list_episodes().expect("list");
         assert_eq!(snapshot.len(), 2);
@@ -103,7 +105,11 @@ mod tests {
         assert_eq!(snapshot[1].title, "new");
         snapshot[1].title = "changed copy".to_string();
         assert_eq!(
-            store.get_episode("b").expect("read").expect("episode").title,
+            store
+                .get_episode("b")
+                .expect("read")
+                .expect("episode")
+                .title,
             "new"
         );
         assert!(other.list_episodes().expect("list").is_empty());
