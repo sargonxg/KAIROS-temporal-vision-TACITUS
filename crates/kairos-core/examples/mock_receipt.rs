@@ -16,9 +16,7 @@ use std::path::Path;
 
 #[tokio::main]
 async fn main() {
-    let out = env::args()
-        .nth(1)
-        .unwrap_or_else(|| "-".to_string());
+    let out = env::args().nth(1).unwrap_or_else(|| "-".to_string());
 
     let text = include_str!("../../../examples/demo-text.md");
     let result = Kairos::mock()
