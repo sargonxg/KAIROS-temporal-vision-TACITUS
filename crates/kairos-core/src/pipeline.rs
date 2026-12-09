@@ -16,7 +16,6 @@ use crate::llm::LlmClient;
 use crate::pre_read::{pre_read, PreReadReport};
 use crate::relations::{compute, EpisodeRelation};
 use crate::source::index::SourceIndex;
-use crate::store::KairosStore;
 use crate::{KairosError, Result};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -199,14 +198,6 @@ impl Kairos {
             input_chars: text.chars().count(),
             elapsed_ms: started.elapsed().as_millis(),
         };
-
-        if let Ok(store) = KairosStore::memory() {
-            for episode in &episodes {
-                if let Err(err) = store.insert_episode(episode) {
-                    tracing::warn!(error = %err, episode = %episode.id, "episode storage failed");
-                }
-            }
-        }
 
         Ok(AnalysisResult {
             session_id: format!("sess_{}", Uuid::now_v7()),
